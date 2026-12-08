@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Virginia AI Research Computing</title>
+<meta name="description" content="Briefing on shared AI research computing for Virginia: campus inventory, NSF 26-513 planning proposal, team, and next steps.">
+<meta name="claude:search" content="A one-page briefing for Virginia state officials on shared AI research computing. It summarizes a statewide university infrastructure inventory, an NSF planning proposal for a Virginia AI Collaboratory for Science, and next steps, with links to the inventory report and the proposal. Plain document layout with a milestone timeline and GPU utilization bars.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a briefing for state officials, calm and factual
+   IDEA a central bank bulletin: ruled columns, one deep teal, figures beside the text
+   PICTURE a milestone line from inventory to full proposal, plus GPU-use bars
+   COLOUR white ground, ink #14161a, teal #0b5d63, rule grey; night #0d1416
+   TYPE Libre Caslon Text for titles, Inter for text
+   LAYOUT title and summary across the top, timeline full width, then two columns of text and documents; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8eeee);--mute:light-dark(#4a5258,#a9b6b8);--teal:light-dark(#0b5d63,#5cc0c7);--rule:light-dark(#d9dddf,#26343a);--tint:light-dark(#eef5f5,#13232a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{border-top:6px solid var(--teal);padding-bottom:12px}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,48px);max-width:20ch}
+h2{font-size:22px;margin:0 0 10px}
+.lede{font-size:18px;max-width:68ch;margin:18px 0 0}
+.by{color:var(--mute);font-size:14px;margin-top:14px}
+.tl{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding-block:28px}
+.nav{border-bottom:1px solid var(--rule);background:var(--bg);position:relative;z-index:2}
+.nav .wrap{display:flex;gap:4px 22px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.nav a{color:var(--ink);text-decoration:none;font-size:14.5px;font-weight:500;padding:8px 0;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{color:var(--teal);text-decoration:underline}
+@media(min-width:900px){.nav{position:sticky;top:0}}
+html{scroll-padding-top:72px}
+a{color:var(--teal)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:relative}
+.steps::before{content:"";position:absolute;left:8px;right:8px;top:9px;height:3px;background:var(--rule)}
+.steps li{position:relative;padding:30px 12px 0 0}
+.steps li::before{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.steps li.done::before{background:var(--teal)}
+.when{display:block;font-weight:600;font-size:14px;color:var(--teal);white-space:nowrap}
+.what{display:block;font-size:14.5px;line-height:1.4;margin-top:4px}
+.key{font-size:13px;color:var(--mute);margin-top:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+section{padding-block:18px;border-bottom:1px solid var(--rule)}
+section:last-child{border-bottom:0}
+p{margin:0 0 10px;max-width:68ch}
+ul{margin:0;padding-left:20px}li{margin:0 0 8px}
+aside{display:flex;flex-direction:column;gap:22px}
+.docs{background:var(--tint);padding:22px;border-top:3px solid var(--teal)}
+.docs a{display:block;text-decoration:none;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--rule);min-height:44px}
+.docs a:last-of-type{border-bottom:0}
+.docs a:hover .dt,.docs a:focus-visible .dt{text-decoration:underline}
+.docs a:focus-visible{outline:3px solid var(--teal);outline-offset:4px}
+.dt{display:block;font-weight:600;color:var(--teal);font-size:17px}
+.dd{display:block;font-size:14px;color:var(--mute)}
+.bars h2{font-size:18px}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;align-items:center;gap:10px;margin:10px 0;font-size:14.5px}
+.track{height:14px;background:var(--rule)}
+.fill{height:100%;background:var(--teal)}
+.val{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.src{font-size:13px;color:var(--mute)}
+footer{color:var(--mute);font-size:14px}
+@media(max-width:900px){.cols{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}.steps::before{display:none}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 0 34px}.lede{font-size:17px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap scroll"><a href="#team">Team</a><a href="#findings">Findings</a><a href="#proposal">Proposal</a><a href="#next">Next steps</a><a href="#state">The Commonwealth</a><a href="#docs">Documents</a></div></nav>
+<header class="band"><div class="wrap">
+<h1>Shared AI research computing for Virginia</h1>
+<p class="lede">Virginia's universities want every researcher and student in the Commonwealth to be able to use AI in their work, whatever their own campus can afford. The infrastructure working group of the Commonwealth AI Initiative (CAII) took stock of what campuses have, sent NSF a planning proposal, and is now working out what shared computing Virginia needs.</p>
+<p class="by">Update for state partners, December 2026. Ryan Wright, University of Virginia.</p>
+</div></header>
+
+<div class="band tl"><div class="wrap">
+<ol class="steps" id="steps"></ol>
+<p class="key">Filled circles are done. Later dates follow the planning proposal and assume an August 2027 start.</p>
+</div></div>
+
+<main class="band"><div class="wrap cols">
+<div>
+<section id="team">
+<h2>Who is doing this</h2>
+<p>Mike Watson, the Commonwealth's Chief Information Officer at VITA, and Chrysoula Malogianni of Old Dominion University lead the CAII infrastructure group. CAII is a coalition of Virginia universities, state agencies, and industry partners (<a href="https://vipc.org/initiatives/caii/">vipc.org/initiatives/caii</a>). A subgroup spun out to pursue NSF's State and Regional AI Infrastructure Hubs program (NSF 26-513). Virginia Tech is the lead institution. The NSF subgroup, with each person's planning role:</p>
+<ul>
+<li>Dimitrios Nikolopoulos, Virginia Tech, principal investigator, co-leads partnerships and sustainability</li>
+<li>Amarda Shehu, George Mason, co-PI, leads faculty training</li>
+<li>Milos Manic, VCU, co-PI, leads governance</li>
+<li>Doug Schmidt, William &amp; Mary, co-PI, co-leads workforce</li>
+<li>Hossein Sarrafzadeh, Old Dominion, co-PI, co-leads partnerships and sustainability</li>
+<li>Ryan Wright, UVA, senior personnel, co-leads workforce</li>
+<li>Keith Holland, James Madison, senior personnel, co-leads infrastructure</li>
+<li>Alberto Cano, Virginia Tech, senior personnel, co-leads infrastructure</li>
+</ul>
+</section>
+<section id="findings">
+<h2>Campus computing is full</h2>
+<p>Seven universities reported their computing, staff, services, partnerships, and gaps in the fall of 2026. Many pieces already exist. Members run about 1,240 shared GPUs, four campuses run AI model services, and UVA and Virginia Tech have run statewide shared services before (ACCORD and the Virginia Cyber Range). Three gaps remain that no campus can close alone: an agreement that binds the campuses together, spare capacity, and a multi-year commitment to pay for new capacity. Staffing varies widely too, from 31 research-computing staff at UVA to 4 at JMU.</p>
+<p>Northern Virginia is the world's largest data-center market, but none of that capacity is organized for university research, and researchers at smaller schools still lack access.</p>
+</section>
+<section id="proposal">
+<h2>The NSF planning proposal</h2>
+<p>The team sent NSF a planning proposal, "Planning the Virginia AI Collaboratory for Science," requesting $200,000 over two years. It would plan a shared resource open to every Virginia college and university, with voting seats for Virginia State University, Norfolk State University, and VCCS, and the state CIO serving ex officio.</p>
+<p>NSF pays for coordination, the staff who run shared systems, and faculty training. It does not buy computers. A full Hub award ($4 million to $12 million over five years, one per state) needs written commitments from the state, industry, or philanthropy to fund the computing for all five years.</p>
+</section>
+<section id="next">
+<h2>What comes next</h2>
+<ul>
+<li>Survey computing needs across campuses and compare central, federated, and cloud designs for cost and scientific fit.</li>
+<li>Agree on a charter, signed by each university's VPR and CIO, that sets allocation and data-sharing terms.</li>
+<li>Seek signed commitments from Google, Microsoft, Digital Realty, and Dominion. NVIDIA, AMD, AWS, and CASC have already sent letters.</li>
+<li>Train the specialists who run AI infrastructure and help faculty bring these tools into their courses, with a two-year pathway through VCCS.</li>
+<li>Decide by month 13 whether to submit a full Hub proposal, targeting NSF's November 2028 deadline.</li>
+</ul>
+</section>
+<section id="state">
+<h2>Where the Commonwealth fits</h2>
+<p>VITA already takes part through the state CIO. The proposal plans to work with the CIO's office on a Commonwealth funding request for shared research computing. The 2029 General Assembly session amends the 2028 to 2030 budget, and requests are due in fall 2028. NSF requires a funding commitment of that kind for a full Hub award, and a state commitment gives cloud and data-center partners something to build on.</p>
+</section>
+</div>
+
+<aside>
+<div class="docs" id="docs">
+<h2>Documents</h2>
+<a href="https://nsf-26-513.replit.app"><span class="dt">Campus inventory and gap analysis</span><span class="dd">The report on seven campus responses that started this work (October 2026). Password-protected; ask Ryan Wright for access.</span></a>
+<a href="https://docs.google.com/document/d/1C04CYFhb4P3txn6UyeMhKJitSG-f5huY0MhYMjWGojM/edit"><span class="dt">NSF planning proposal</span><span class="dd">Planning the Virginia AI Collaboratory for Science (Google Doc; request access from the PI)</span></a>
+<a href="https://vipc.org/initiatives/caii/"><span class="dt">Commonwealth AI Initiative</span><span class="dd">CAII coalition page at VIPC</span></a>
+</div>
+<div class="bars">
+<h2>Share of GPU time in use</h2>
+<div id="bars"></div>
+<p class="src">Campus reports, fall 2026. VCU reported above 90%.</p>
+</div>
+</aside>
+</div></main>
+
+<footer class="band"><div class="wrap">Ryan Wright, Rolls-Royce Commonwealth Eminent Professor, McIntire School of Commerce, University of Virginia, and Convener, Commonwealth AI Initiative.</div></footer>
+
+<script>
+{
+const steps=[
+ ["Sept 2026","Campuses inventory their AI computing",1],
+ ["Oct 2026","Gap analysis of seven campus responses",1],
+ ["Fall 2026","Planning proposal sent to NSF",1],
+ ["Month 6","Needs survey and design options",0],
+ ["Month 9","Charter signed by each university",0],
+ ["Nov 2028","Target for full Hub proposal",0]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById('steps').innerHTML=steps.map(([w,t,d])=>`<li class="${d?'done':''}"><span class="when">${esc(w)}</span><span class="what">${esc(t)}</span></li>`).join('');
+const bars=[["Virginia Tech",98.5],["UVA",97],["VCU",90]];
+document.getElementById('bars').innerHTML=bars.map(([n,v])=>`<div class="row"><span>${esc(n)}</span><span class="track"><span class="fill" style="display:block;width:${v}%"></span></span><span class="val">${n==='VCU'?'90%+':v+'%'}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
